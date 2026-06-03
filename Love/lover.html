@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>มาง้อนะที่รัก❤️❤️❤️</title>
+  <style>
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #mainText {
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    #yes, #no {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      border: 2px solid white;
+      color: white;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #yes { background-color: green; }
+    #no { background-color: red; }
+    .choice.big {
+      font-weight: bold;
+      color: white;
+      border-color: green;
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <div id="mainText">มาง้อนะที่รัก❤️❤️❤️</div>
+  <div id="yes" class="choice">YES</div>
+  <div id="no" class="choice">NO</div>
+
+  <script>
+    const mainText = document.getElementById("mainText");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesSize = 20;
+    let currentIndex = 0;
+    let yesCount = 0; // ตัวแปรนับจำนวนครั้งที่กด YES
+
+    const questions = [
+      "ที่รัก รักเค้าไหม?",
+      "ที่รักอยากอยู่กับเค้าตลอดไหม?",
+      "ที่รักไม่งอนเค้านะะะ",
+      "อยากไปเที่ยวกับเค้าไหม?",
+      "อยากได้แหวนจากเค้าไหม?",
+      "คืนนี้นอนกอดกันไหม?",
+      "ที่รักอยากซื้อกันดั้มให้เค้าใช่ไหม?",
+      "ที่รักอยากลูปหัวเค้าไหม?",
+      "ที่รักอยากไปกินไอติมปั้นด้วยกันไหม?",
+      "ที่รักอยากดูหนังด้วยกันไหม?",
+      "ที่รักอยากไปเดินเล่นด้วยกันไหม?",
+      "ที่รักอยากเล่น Brawl Stars ด้วยกันไหม?",
+      "ที่รักอยากให้เค้านวดให้ไหม?"
+    ];
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        mainText.textContent = questions[currentIndex];
+      } else {
+        mainText.textContent = "Will you marry me? 💍✨"
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      nextQuestion();
+      yesSize += 30;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.classList.add("big");
+      noBtn.classList.remove("big");
+    });
+
+    noBtn.addEventListener("click", () => {
+      nextQuestion();
+      yesSize += 50;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.classList.add("big");
+      noBtn.classList.remove("big");
+    });
+  </script>
+</body>
+</html>
