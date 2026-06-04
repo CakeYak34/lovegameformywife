@@ -3,36 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <title>มาง้อนะที่รัก❤️❤️❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
       background-color: white;
       font-family: Arial, sans-serif;
       text-align: center;
-      margin-top: 50px;
+      margin: 20px;
     }
+
     #mainText {
-      font-size: 50px;
+      font-size: 7vw;
       font-weight: bold;
       margin-bottom: 30px;
     }
+
     #yes, #no {
-      font-size: 20px;
+      font-size: 5vw;
       font-weight: bold;
-      margin-bottom: 30px;
-      border: 2px solid white;
+      margin: 10px;
+      border: none;
       color: white;
       display: inline-block;
-      padding: 10px;
+      padding: 12px 24px;
       border-radius: 8px;
       cursor: pointer;
+      transition: all 0.3s ease;
     }
+
     #yes { background-color: green; }
     #no { background-color: red; }
-    .choice.big {
+
+    #extraMessage {
+      margin-top: 20px;
+      font-size: 5vw;
+      color: deeppink;
       font-weight: bold;
-      color: white;
-      border-color: green;
-      background-color: green;
+      display: none; /* ซ่อนก่อน */
+    }
+
+    #extraImage {
+      margin-top: 20px;
+      max-width: 80%;
+      display: none; /* ซ่อนก่อน */
     }
   </style>
 </head>
@@ -41,14 +54,34 @@
   <div id="yes" class="choice">YES</div>
   <div id="no" class="choice">NO</div>
 
+  <!-- พื้นที่สำหรับคำอวยพรและรูป -->
+  <div id="extraMessage">รักนะจุ๊บๆ เกมมากเลยที่รักมาให้กอดทีนะ💖✨
+                          ไม่ว่าอะไรจะเกิดขึ้น เค้าจะรักที่รักเสมอ ไม่เปลี่ยนแปลงนะครับ🥰💕<br>
+                          อยากให้ที่รักรู้ว่าที่รักเป็นคนสำคัญมากๆสำหรับเค้า และเค้าจะทำทุกอย่างเพื่อให้ที่รักมีความสุขนะครับ😊💝<br>
+                          ไม่ว่าจะเกิดอะไรขึ้น เค้าจะอยู่ข้างเธอเสมอ และรักเธอมากๆนะครับที่รัก<br>
+                          อยากให้ทนผ่านอุปสรรคต่างๆไปด้วยกันนะ อย่าพึ่งท้อแท้เลยนะ<br>
+                          รักที่รักมากๆเลยนะครับ ขอให้มีความสุขมากๆนะครับที่รัก💜✨<br>
+                          
+  </div>
+  <img id="extraGif" src="Kitty Kiss GIF.gif" alt="น่ารัก" style="max-width:80%; display:none; margin-top:50px;" />
+
+<script>
+yesBtn.addEventListener("click", () => {
+  nextQuestion();
+  extraGif.style.display = "block"; // แสดง GIF
+});
+</script>
+
+
   <script>
     const mainText = document.getElementById("mainText");
     const yesBtn = document.getElementById("yes");
     const noBtn = document.getElementById("no");
-
-    let yesSize = 20;
+    const extraMessage = document.getElementById("extraMessage");
+    const extraImage = document.getElementById("extraImage");
     let currentIndex = 0;
-    let yesCount = 0; // ตัวแปรนับจำนวนครั้งที่กด YES
+    let yesSize = 5;
+    const maxSize = 80;
 
     const questions = [
       "ที่รัก รักเค้าไหม?",
@@ -71,24 +104,24 @@
         currentIndex++;
         mainText.textContent = questions[currentIndex];
       } else {
-        mainText.textContent = "Will you marry me? 💍✨"
+        mainText.textContent = "Will you marry me? 💍✨";
       }
     }
 
     yesBtn.addEventListener("click", () => {
       nextQuestion();
-      yesSize += 30;
-      yesBtn.style.fontSize = yesSize + "px";
-      yesBtn.classList.add("big");
-      noBtn.classList.remove("big");
+      // แสดงคำอวยพรและรูป
+      extraMessage.style.display = "block";
+      extraImage.style.display = "block";
     });
 
     noBtn.addEventListener("click", () => {
       nextQuestion();
-      yesSize += 50;
-      yesBtn.style.fontSize = yesSize + "px";
-      yesBtn.classList.add("big");
-      noBtn.classList.remove("big");
+      if (yesSize < maxSize) {
+        yesSize += 5; // เพิ่มขนาดฟอนต์ของปุ่ม YES
+        if (yesSize > maxSize) yesSize = maxSize;
+        yesBtn.style.fontSize = yesSize + "vw";
+      }
     });
   </script>
 </body>

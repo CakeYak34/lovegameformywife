@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>มาง้อนะที่รัก❤️❤️❤️</title>
+  <style>
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #mainText {
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    #yes{
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      border: 2px solid white;
+      background-color: green;
+      color: white;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    
+    #no {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      border: 2px solid white;
+      background-color: red;
+      color: white;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 9px;
+    }
+
+    .choice {
+      font-size: 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: font-size 0.3s ease;
+      border: 2px solid black;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .choice.big {
+      font-weight: bold;
+      color: white;
+      border-color: green;
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <div id="mainText">มาง้อนะที่รัก❤️❤️❤️</div>
+  <div id="yes" class="choice">YES</div>
+  <div id="no" class="choice">NO</div>
+
+  <script>
+    const mainText = document.getElementById("mainText");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesSize = 20; // ขนาดเริ่มต้นของ YES
+    let currentIndex = 0; // เพิ่มตัวแปร index สำหรับคำถาม
+
+    const questions = [
+      "ที่รัก รักเค้าไหม?",
+      "ที่รักอยากอยู่กับเค้าตลอดไปไหม?",
+      "ที่รักไม่งอนเค้านะะะ",
+      "อยากไปเที่ยวกับเค้าไหม?",
+      "อยากได้แหวนจากเค้าไหม?",
+      "คืนนี้นอนกอดกันไหม?",
+      "ที่รักอยากซื้อกันดั้มให้เค้าใช่ไหม?",
+      "ที่รักอยากลูปหัวเค้าไหม?",
+      "ที่รักอยากไปกินไอติมปั้นด้วยกันไหม?",
+
+    ];
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        mainText.textContent = questions[currentIndex];
+      } else {
+        mainText.textContent = "are you marry with me?💍✨";
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      nextQuestion();
+      yesSize += 20; // กด YES ก็ใหญ่ขึ้น
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.classList.add("big");
+      noBtn.classList.remove("big");
+    });
+
+    noBtn.addEventListener("click", () => {
+      nextQuestion();
+      yesSize += 50; // กด NO ก็ทำให้ YES ใหญ่ขึ้นเรื่อยๆ
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.classList.add("big");
+      noBtn.classList.remove("big");
+    });
+  </script>
+</body>
+</html>
