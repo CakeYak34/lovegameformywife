@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>มาง้อนะที่รัก❤️❤️❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+
+    #mainText {
+      font-size: 7vw;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    #yes, #no {
+      font-size: 5vw;
+      font-weight: bold;
+      margin: 10px;
+      border: none;
+      color: white;
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes { background-color: green; }
+    #no { background-color: red; }
+
+    #extraMessage {
+      margin-top: 20px;
+      font-size: 5vw;
+      color: deeppink;
+      font-weight: bold;
+      display: none; /* ซ่อนก่อน */
+    }
+
+    #extraImage {
+      margin-top: 20px;
+      max-width: 80%;
+      display: none; /* ซ่อนก่อน */
+    }
+  </style>
+</head>
+<body>
+  <div id="mainText">มาง้อนะที่รัก❤️❤️❤️</div>
+  <div id="yes" class="choice">YES</div>
+  <div id="no" class="choice">NO</div>
+
+  <!-- พื้นที่สำหรับคำอวยพรและรูป -->
+  <div id="extraMessage">รักนะจุ๊บๆ เกมมากเลยที่รักมาให้กอดทีนะ💖✨
+                          ไม่ว่าอะไรจะเกิดขึ้น เค้าจะรักที่รักเสมอ ไม่เปลี่ยนแปลงนะครับ
+                          อยากให้ที่รักรู้ว่าที่รักเป็นคนสำคัญมากๆสำหรับเค้า และเค้าชอบตรงไหนเยอะแยะ
+                          ไม่ว่าจะเกิดอะไรขึ้น เค้าจะอยู่ข้างเธอเสมอ และรักเธอมากๆนะครับ
+                          อยากให้ทนผ่านอุปสรรคต่างๆไปด้วยกันนะ อย่าพึ่งท้อแท้เลยนะ<br>
+                          รักที่รักมากๆเลยนะครับ ขอให้มีความสุขมากๆนะครับที่รัก💜✨<br>
+  </div>
+  <img id="extraGif" src="Kitty Kiss GIF.gif" alt="น่ารัก" style="max-width:80%; display:none; margin-top:50px;" />
+
+  <script>
+    const mainText = document.getElementById("mainText");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const extraMessage = document.getElementById("extraMessage");
+    const extraImage = document.getElementById("extraImage");
+    const extraGif = document.getElementById("extraGif");
+    let currentIndex = 0;
+    let yesSize = 5;
+    const maxSize = 80;
+
+    const questions = [
+      "ที่รัก รักเค้าไหม?",
+      "ที่รักอยากอยู่กับเค้าตลอดไหม?",
+      "ที่รักไม่งอนเค้านะะะ",
+      "อยากไปเที่ยวกับเค้าไหม?",
+      "อยากได้แหวนจากเค้าไหม?",
+      "คืนนี้นอนกอดกันไหม?",
+      "ที่รักอยากซื้อกันดั้มให้เค้าใช่ไหม?",
+      "ที่รักอยากลูปหัวเค้าไหม?",
+      "ที่รักอยากไปกินไอติมปั้นด้วยกันไหม?",
+      "ที่รักอยากดูหนังด้วยกันไหม?",
+      "ที่รักอยากไปเดินเล่นด้วยกันไหม?",
+      "ที่รักอยากเล่น Brawl Stars ด้วยกันไหม?",
+      "ที่รักอยากให้เค้านวดให้ไหม?"
+    ];
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        mainText.textContent = questions[currentIndex];
+      } else {
+        mainText.textContent = "Will you marry me? 💍✨";
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      nextQuestion();
+      extraMessage.style.display = "block";
+      extraImage.style.display = "block";
+      extraGif.style.display = "block"; // แสดง GIF
+    });
+
+    noBtn.addEventListener("click", () => {
+      nextQuestion();
+      if (yesSize < maxSize) {
+        yesSize += 5; // เพิ่มขนาดฟอนต์ของปุ่ม YES
+        if (yesSize > maxSize) yesSize = maxSize;
+        yesBtn.style.fontSize = yesSize + "vw";
+      }
+    });
+  </script>
+</body>
+</html>
